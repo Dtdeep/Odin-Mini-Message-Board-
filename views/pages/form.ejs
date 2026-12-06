@@ -4,18 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>New Form</title>
+      <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <h1>Send your new message here!</h1>
-    <a href="/">Go back to Homepage</a>
-    <form action="/new" method="POST">
-      <label for="author-name"
-        >Author name: <input type="text" name="authorName" id="author-name"
-      /></label>
-      <label for="message"
-        >Message: <input type="text" name="message" id="message"
-      /></label>
-      <button type="submit">Submit</button>
-    </form>
+    <main class="form-page">
+      <h1 class="form-title">Send your new message here!</h1>
+      <a class="form-back-link" href="/">Go back to Homepage</a>
+
+      <form class="form-message" action="/new" method="POST">
+        <label class="form-label" for="author-name">
+          Author name:
+          <input class="form-input" type="text" name="authorName" id="author-name" />
+        </label>
+
+        <label class="form-label" for="message">
+          Message:
+          <input class="form-input" type="text" name="message" id="message" />
+        </label>
+
+        <button class="form-submit" type="submit">Submit</button>
+      </form>
+    </main>
   </body>
 </html>

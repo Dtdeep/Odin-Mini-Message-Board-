@@ -4,17 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Homepage</title>
+      <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <h1>Hello Mikay Cat</h1>
-    <a href="/new">Create a new Message</a>
-    <% messages.map((message,index)=>{ %>
-      <li>
-        <p><%= message.text %></p>
-        <p><%= message.user %></p>
-        <p><%= message.added %></p>
-        <a href="/<%= index %>">Open Message</a>
-      </li>
-    <% }) %>
+    <main class="index-homepage">
+      <h1 class="index-homepage-title">Hello Mikay Cat</h1>
+      <a class="index-new-message-link" href="/new">Create a new Message</a>
+
+      <ul class="index-message-list">
+        <% messages.map((message,index)=>{ %>
+          <li class="index-message-card">
+            <p class="index-message-text"><%= message.text %></p>
+            <p class="index-message-user"><%= message.user %></p>
+            <p class="index-message-date"><%= message.added %></p>
+            <a class="index-open-message-link" href="/<%= index %>">Open Message</a>
+          </li>
+        <% }) %>
+      </ul>
+    </main>
   </body>
 </html>

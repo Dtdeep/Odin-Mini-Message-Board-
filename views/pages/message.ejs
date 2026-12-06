@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <a href="/">Go back to Homepage</a>
-    <p><%= message.text %></p>
-    <p><%= message.user %></p>
-    <p><%= message.added %></p>
+    <main class="messsage-page">
+        <a class="messsage-back-link" href="/">Go back to Homepage</a>
+
+        <article class="messsage-card">
+            <p class="messsage-text"><%= message.text %></p>
+            <p class="messsage-user"><%= message.user %></p>
+            <p class="messsage-date"><%= message.added %></p>
+        </article>
+    </main>
 </body>
 </html>
