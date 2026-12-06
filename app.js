@@ -10,6 +10,12 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", indexRouter);
 
+
+app.use((error,req,res,next)=>{
+  console.error(error);
+  res.status(500).send(error);
+})
+
 app.listen(process.env.PORT || 8080, (error) => {
   if (error) {
     throw error;

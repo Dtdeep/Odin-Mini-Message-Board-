@@ -32,4 +32,15 @@ indexRouter
     });
     res.redirect("/");
   });
+
+  indexRouter.get("/:messageId",(req,res)=>{
+    const isNumberDoesExist = typeof Number(req.params.messageId) === 'number' && Number(req.params.messageId) < messages.length;
+    if(isNumberDoesExist){
+      const indexOfMessage = Number(req.params.messageId);
+      res.render("pages/message", {message: messages[indexOfMessage]})
+      console.log("success", indexOfMessage)
+      return;
+    }
+    throw new Error("Does not Exist")
+  })
 export default indexRouter;

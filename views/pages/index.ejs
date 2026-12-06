@@ -7,11 +7,13 @@
   </head>
   <body>
     <h1>Hello Mikay Cat</h1>
-    <% messages.map((message)=>{ %>
+    <a href="/new">Create a new Message</a>
+    <% messages.map((message,index)=>{ %>
       <li>
         <p><%= message.text %></p>
         <p><%= message.user %></p>
         <p><%= message.added %></p>
+        <a href="/<%= index %>">Open Message</a>
       </li>
     <% }) %>
   </body>
