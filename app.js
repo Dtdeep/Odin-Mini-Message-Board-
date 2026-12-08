@@ -1,6 +1,7 @@
 import express from "express";
 import path from "node:path";
 import indexRouter from "./routes/indexRouter.js";
+import { body, validationResult } from "express-validator";
 
 const app = express();
 
@@ -12,11 +13,10 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", indexRouter);
 
-
-app.use((error,req,res,next)=>{
+app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).send(error);
-})
+});
 
 app.listen(process.env.PORT || 8080, (error) => {
   if (error) {
