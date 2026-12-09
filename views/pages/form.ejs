@@ -4,17 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>New Form</title>
-      <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="form-page">
       <h1 class="form-title">Send your new message here!</h1>
       <a class="form-back-link" href="/">Go back to Homepage</a>
+      <% if (locals.errors) {%>
+        <ul>
+          <% errors.forEach(function(error) { %>
+            <li><%= error.msg %></li>
+          <% }); %>
+        </ul>
+      <% } %>
 
       <form class="form-message" action="/new" method="POST">
-        <label class="form-label" for="author-name">
-          Author name:
-          <input class="form-input" type="text" name="authorName" id="author-name" />
+        <label class="form-label" for="userName">
+          Username:
+          <input class="form-input" type="text" name="userName" id="userName" />
         </label>
 
         <label class="form-label" for="message">

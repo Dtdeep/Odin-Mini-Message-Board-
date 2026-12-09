@@ -12,12 +12,12 @@
       <a class="index-new-message-link" href="/new">Create a new Message</a>
 
       <ul class="index-message-list">
-        <% messages.map((message,index)=>{ %>
+        <% messages.map((message)=>{ %>
           <li class="index-message-card">
-            <p class="index-message-text"><%= message.text %></p>
-            <p class="index-message-user"><%= message.user %></p>
-            <p class="index-message-date"><%= message.added %></p>
-            <a class="index-open-message-link" href="/<%= index %>">Open Message</a>
+            <p class="index-message-text"><%= message.textmessage %></p>
+            <p class="index-message-user"><%= message.username %></p>
+            <p class="index-message-date"><%= message.dateadded %></p>
+            <a class="index-open-message-link" href="/<%= message.id %>">Open Message</a>
           </li>
         <% }) %>
       </ul>

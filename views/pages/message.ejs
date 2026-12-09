@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
     <main class="messsage-page">
-        <a class="messsage-back-link" href="/">Go back to Homepage</a>
+      <a class="messsage-back-link" href="/">Go back to Homepage</a>
 
-        <article class="messsage-card">
-            <p class="messsage-text"><%= message.text %></p>
-            <p class="messsage-user"><%= message.user %></p>
-            <p class="messsage-date"><%= message.added %></p>
-        </article>
+      <article class="messsage-card">
+        <p class="messsage-text"><%= message.textmessage %></p>
+        <p class="messsage-user"><%= message.username %></p>
+        <p class="messsage-date"><%= message.dateadded %></p>
+      </article>
     </main>
-</body>
+  </body>
 </html>

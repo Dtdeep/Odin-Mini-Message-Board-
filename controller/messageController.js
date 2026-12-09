@@ -1,42 +1,43 @@
-const messages = [
-  {
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date(),
-  },
-  {
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date(),
-  },
+import * as queries from "../db/queries.js";
+import { body, query, matchedData, validationResult } from "express-validator";
+
+const validateMessage = [
+  body("userName").trim().notEmpty().withMessage("Username is required"),
+  body("message").trim().notEmpty().withMessage("Message is required"),
 ];
 
-export const renderIndex = (req, res) => {
-  res.render("pages/index", { messages: messages });
+export const renderIndex = async (req, res) => {
+  const allRows = await queries.getAllMessages();
+  console.table(allRows);
+  res.render("pages/index", { messages: allRows });
 };
 
 export const renderMessageForm = (req, res) => {
   res.render("pages/form");
 };
 
-export const postNewMessage = (req, res) => {
-  messages.push({
-    text: req.body.message,
-    user: req.body.authorName,
-    added: new Date(),
-  });
-  res.redirect("/");
-};
+export const postNewMessage = [
+  validateMessage,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).render("pages/form", { errors: errors.array() });
+      return;
+    }
+    const { message, username } = matchedData(req);
+    await queries.insertNewMesssage(message, username);
+    res.redirect("/");
+  },
+];
 
-export const openCertainMessage = (req, res) => {
-  const isNumberNDoesExist =
-    typeof Number(req.params.messageId) === "number" &&
-    Number(req.params.messageId) < messages.length;
-  if (isNumberNDoesExist) {
-    const indexOfMessage = Number(req.params.messageId);
-    res.render("pages/message", { message: messages[indexOfMessage] });
-    console.log("success", indexOfMessage);
+export const openCertainMessage = async (req, res) => {
+  const certainMessage = await queries.selectCertainMessage(
+    Number(req.params.messageId),
+  );
+
+  if (certainMessage.length <= 0) {
+    throw new Error("Does not Exist");
     return;
   }
-  throw new Error("Does not Exist");
+  res.render("pages/message", { message: certainMessage[0] });
 };
