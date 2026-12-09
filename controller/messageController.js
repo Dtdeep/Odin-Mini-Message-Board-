@@ -30,8 +30,8 @@ export const postNewMessage = [
       res.status(400).render("pages/form", { errors: errors.array() });
       return;
     }
-    const { message, username } = matchedData(req);
-    await queries.insertNewMesssage(message, username);
+    const { message, userName } = matchedData(req);
+    await queries.insertNewMesssage(message, userName);
     res.redirect("/");
   },
 ];
