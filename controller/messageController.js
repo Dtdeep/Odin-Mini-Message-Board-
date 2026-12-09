@@ -1,9 +1,15 @@
 import * as queries from "../db/queries.js";
-import { body, query, matchedData, validationResult } from "express-validator";
+import { body, param, matchedData, validationResult } from "express-validator";
 
 const validateMessage = [
   body("userName").trim().notEmpty().withMessage("Username is required"),
   body("message").trim().notEmpty().withMessage("Message is required"),
+];
+
+const viladateId = [
+  param("messageId")
+    .isNumeric()
+    .withMessage("messageId can only be an integer"),
 ];
 
 export const renderIndex = async (req, res) => {
@@ -30,14 +36,33 @@ export const postNewMessage = [
   },
 ];
 
-export const openCertainMessage = async (req, res) => {
-  const certainMessage = await queries.selectCertainMessage(
-    Number(req.params.messageId),
-  );
+export const openCertainMessage = [
+  viladateId,
+  async (req, res) => {
+    const errors = validationResult(req);
 
-  if (certainMessage.length <= 0) {
-    throw new Error("Does not Exist");
-    return;
-  }
-  res.render("pages/message", { message: certainMessage[0] });
-};
+    if (!errors.isEmpty()) {
+      res.status(400).send(`
+        <h1>Errors:</h1>
+        <ul>
+            ${errors
+              .array()
+              .map((error) => `<li>${error.msg}</li>`)
+              .join("")}
+        </ul>
+        <a href="/">Go Back To Home</a>
+        `);
+    }
+    const { messageId } = matchedData(req);
+
+    const certainMessage = await queries.selectCertainMessage(messageId);
+
+    if (certainMessage.length <= 0) {
+      res
+        .status(404)
+        .send(`<h1>404 Error Not Found</h1><a href="/">Go Back To Home</a>`);
+      return;
+    }
+    res.render("pages/message", { message: certainMessage[0] });
+  },
+];
